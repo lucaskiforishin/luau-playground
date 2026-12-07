@@ -40,6 +40,15 @@
 // this is defined in a unit we exclude in our build system, so I guess we can do this.
 LUAU_FASTFLAGVARIABLE(LuauCodegenProtectData)
 
+LUAU_FASTFLAG(DebugLuauUserDefinedClasses)
+LUAU_FASTFLAG(DebugLuauUserDefinedClassesRuntime)
+
+static void enableUserDefinedClassesFlags()
+{
+    FFlag::DebugLuauUserDefinedClasses.value = true;
+    FFlag::DebugLuauUserDefinedClassesRuntime.value = true;
+}
+
 // Luau VM headers
 #include "lua.h"
 #include "lualib.h"
@@ -747,6 +756,7 @@ static std::string buildPrintsJson() {
  * Returns: { "success": bool, "output": string, "prints": [[LuauValue]], "error": string? }
  */
 EXPORT const char* luau_execute(const char* code) {
+    enableUserDefinedClassesFlags();
     g_outputBuffer.clear();
     g_printCalls.clear();
     
@@ -837,6 +847,7 @@ EXPORT const char* luau_execute(const char* code) {
  * Returns: { "success": bool, "bytecode": string, "error": string? }
  */
 EXPORT const char* luau_dump_bytecode(const char* code, int optimizationLevel, int debugLevel, int outputFormat, bool showRemarks) {
+    enableUserDefinedClassesFlags();
     try {
         Luau::CompileOptions options;
         options.optimizationLevel = std::max(0, std::min(2, optimizationLevel));
@@ -1186,6 +1197,7 @@ static std::vector<Luau::LintWarning::Code> parseSerializedLints(std::string_vie
 }
 
 static void ensureAnalysisInit() {
+    enableUserDefinedClassesFlags();
     if (g_frontend) return;
     
     g_fileResolver = std::make_unique<PlaygroundFileResolver>();

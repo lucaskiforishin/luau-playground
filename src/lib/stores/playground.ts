@@ -20,22 +20,19 @@ interface PersistedPlaygroundState {
 }
 
 // Default initial code
-const defaultCode = `-- Welcome to the Luau Playground!
--- Write your code here and click Run
+const defaultCode = `-- Misspelling catch
+open class A
+    function separate(self)
 
-local function greet(name: string): string
-    return \`Hello, {name}!\`
+    end
 end
 
-print(greet("World"))
+class B extends A
+    @override
+    function seperate()
 
--- Try some Luau features:
-local numbers = {1, 2, 3, 4, 5}
-local sum = 0
-for _, n in numbers do
-    sum += n
+    end
 end
-print("Sum:", sum)
 `;
 
 function loadFromStorage(): { files: Record<string, string>; activeFile: string } | null {

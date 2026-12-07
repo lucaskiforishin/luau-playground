@@ -52,7 +52,12 @@ function isFunctionBlockOpener(line: string): boolean {
   return /\)\s*(?::\s*.+)?$/.test(line);
 }
 
+function isClassBlockOpener(line: string): boolean {
+  return /^(?:class|open\s+class|local\s+(?:open\s+)?class|export\s+class)\b/.test(line);
+}
+
 function getBlockCloser(line: string, previousLine: string | null): string | null {
+  if (isClassBlockOpener(line)) return 'end';
   if (line === 'repeat') return 'until ';
   if (line === 'do') return 'end';
   if (isIfBlockOpener(line, previousLine)) return 'end';

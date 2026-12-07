@@ -26,6 +26,9 @@
       "include": "#comment"
     },
     {
+      "include": "#class-declaration"
+    },
+    {
       "include": "#local-declaration"
     },
     {
@@ -733,7 +736,7 @@
     },
     "type-alias-declaration": {
       "begin": "(?<![^.]\\.|:)\\b(?:(export)\\s+)?(type)\\b(?=\\s+(?!function\\b)[a-zA-Z_][a-zA-Z0-9_]*)",
-      "end": "(?=[),}\\]](?!\\s*[&|]))|(?=\\s*;)|(?=\\s*(?:[*+%^]|\\/\\/?|(?<!\\.)\\.\\.(?!\\.)|-(?![->`])|~=|==))|(?=\\s*\\b(?:and|or|break|const|continue|do|else|elseif|end|for|function|if|in|local|repeat|return|then|until|while)\\b)|(?=^\\s*$)|(?=^\\s*(?:@|\\b(?:export\\s+)?type\\b))|(?=^\\s*[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*\\s*(?:(?:[+\\-*/%^]|\\.\\.)?=(?!=)|\\(|\\[|:))",
+      "end": "(?=[),}\\]](?!\\s*[&|]))|(?=\\s*;)|(?=\\s*(?:[*+%^]|\\/\\/?|(?<!\\.)\\.\\.(?!\\.)|-(?![->`])|~=|==))|(?=\\s*\\b(?:and|or|break|class|const|continue|do|else|elseif|end|export|for|function|if|in|local|open|repeat|return|then|until|while)\\b)|(?=^\\s*$)|(?=^\\s*(?:@|\\b(?:export\\s+)?type\\b))|(?=^\\s*[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*\\s*(?:(?:[+\\-*/%^]|\\.\\.)?=(?!=)|\\(|\\[|:))",
       "beginCaptures": {
         "1": {
           "name": "storage.modifier.visibility.luau"
@@ -771,7 +774,7 @@
           "name": "keyword.operator.typecast.luau"
         }
       },
-      "end": "(?=[),}\\]](?!\\s*[&|]))|(?=\\s*;)|(?=\\s*(?:[*+%^]|\\/\\/?|(?<!\\.)\\.\\.(?!\\.)|-(?![->`])|~=|==))|(?=\\s*\\b(?:and|or|break|const|continue|do|else|elseif|end|for|function|if|in|local|repeat|return|then|until|while)\\b)|(?=^\\s*$)|(?=^\\s*(?:@|\\b(?:export\\s+)?type\\b))|(?=^\\s*[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*\\s*(?:(?:[+\\-*/%^]|\\.\\.)?=(?!=)|\\(|\\[|:))",
+      "end": "(?=[),}\\]](?!\\s*[&|]))|(?=\\s*;)|(?=\\s*(?:[*+%^]|\\/\\/?|(?<!\\.)\\.\\.(?!\\.)|-(?![->`])|~=|==))|(?=\\s*\\b(?:and|or|break|class|const|continue|do|else|elseif|end|export|for|function|if|in|local|open|repeat|return|then|until|while)\\b)|(?=^\\s*$)|(?=^\\s*(?:@|\\b(?:export\\s+)?type\\b))|(?=^\\s*[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*\\s*(?:(?:[+\\-*/%^]|\\.\\.)?=(?!=)|\\(|\\[|:))",
       "patterns": [
         {
           "include": "#type_literal"
@@ -927,6 +930,278 @@
               "name": "storage.type.attribute.luau"
             }
           }
+        }
+      ]
+    },
+    "class-declaration": {
+      "name": "meta.class.luau",
+      "begin": "(?<![\\w.])(?:(export)\\s+)?(?:(local)\\s+)?(?:(open)\\s+)?(class)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s+(extends)\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.visibility.luau"
+        },
+        "2": {
+          "name": "storage.modifier.local.luau"
+        },
+        "3": {
+          "name": "storage.modifier.visibility.luau"
+        },
+        "4": {
+          "name": "keyword.control.luau"
+        },
+        "5": {
+          "name": "entity.name.type.luau"
+        },
+        "6": {
+          "name": "keyword.control.luau"
+        },
+        "7": {
+          "name": "entity.name.type.luau"
+        }
+      },
+      "end": "^\\s*(end)\\b(?:\\s*;)?(?:\\s*--.*)?$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.luau"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#class-method"
+        },
+        {
+          "include": "#class-field"
+        },
+        {
+          "include": "source.luau"
+        }
+      ]
+    },
+    "class-method": {
+      "name": "meta.function.luau",
+      "begin": "^\\s*(?:(@)([A-Za-z_][A-Za-z0-9_]*)\\s+)?(?:(public|private)\\s+)?(function)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.operator.attribute.luau"
+        },
+        "2": {
+          "name": "storage.type.attribute.luau"
+        },
+        "3": {
+          "name": "storage.modifier.access.luau"
+        },
+        "4": {
+          "name": "keyword.control.luau"
+        },
+        "5": {
+          "name": "entity.name.function.luau"
+        }
+      },
+      "end": "^\\s*(end)\\b(?:\\s*;)?(?:\\s*--.*)?$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.luau"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#class-function-block"
+        },
+        {
+          "include": "#class-block"
+        },
+        {
+          "include": "#class-repeat-block"
+        },
+        {
+          "include": "#class-do-block"
+        },
+        {
+          "include": "source.luau"
+        }
+      ]
+    },
+    "class-field": {
+      "name": "meta.class.field.luau",
+      "begin": "^\\s*(public|private)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.access.luau"
+        },
+        "2": {
+          "name": "variable.other.property.luau"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "begin": "(:)",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.operator.type.luau"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "include": "#type_literal"
+            }
+          ]
+        }
+      ]
+    },
+    "class-function-block": {
+      "name": "meta.function.luau",
+      "begin": "^\\s*(?:(local)\\s+)?(function)\\s+([A-Za-z_][A-Za-z0-9_]*)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.local.luau"
+        },
+        "2": {
+          "name": "keyword.control.luau"
+        },
+        "3": {
+          "name": "entity.name.function.luau"
+        }
+      },
+      "end": "^\\s*(end)\\b(?:\\s*;)?(?:\\s*--.*)?$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.luau"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#class-function-block"
+        },
+        {
+          "include": "#class-block"
+        },
+        {
+          "include": "#class-repeat-block"
+        },
+        {
+          "include": "#class-do-block"
+        },
+        {
+          "include": "source.luau"
+        }
+      ]
+    },
+    "class-block": {
+      "name": "meta.block.luau",
+      "begin": "^\\s*(if|for|while)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.luau"
+        }
+      },
+      "end": "^\\s*(end)\\b(?:\\s*;)?(?:\\s*--.*)?$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.luau"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#class-function-block"
+        },
+        {
+          "include": "#class-block"
+        },
+        {
+          "include": "#class-repeat-block"
+        },
+        {
+          "include": "#class-do-block"
+        },
+        {
+          "include": "source.luau"
+        }
+      ]
+    },
+    "class-repeat-block": {
+      "name": "meta.block.luau",
+      "begin": "^\\s*(repeat)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.luau"
+        }
+      },
+      "end": "^\\s*(until)\\b",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.luau"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#class-function-block"
+        },
+        {
+          "include": "#class-block"
+        },
+        {
+          "include": "#class-repeat-block"
+        },
+        {
+          "include": "#class-do-block"
+        },
+        {
+          "include": "source.luau"
+        }
+      ]
+    },
+    "class-do-block": {
+      "name": "meta.block.luau",
+      "begin": "^\\s*(do)\\b",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.luau"
+        }
+      },
+      "end": "^\\s*(end)\\b(?:\\s*;)?(?:\\s*--.*)?$",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.control.luau"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#class-function-block"
+        },
+        {
+          "include": "#class-block"
+        },
+        {
+          "include": "#class-repeat-block"
+        },
+        {
+          "include": "#class-do-block"
+        },
+        {
+          "include": "source.luau"
         }
       ]
     }
