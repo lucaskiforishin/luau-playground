@@ -61,6 +61,11 @@ jobs:
           DEPLOY_RESULT: ${{ needs.deploy.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          if [[ -z "$SLACK_BOT_TOKEN" || -z "$CHANNEL_ID" ]]; then
+            echo "Slack credentials not configured; skipping notification."
+            exit 0
+          fi
+
           # Roll the two jobs up into one status. If either failed the deploy
           # failed (a failed build skips deploy, so DEPLOY_RESULT is "skipped"
           # in that case); only a clean build + deploy counts as success.
@@ -107,6 +112,6 @@ jobs:
           # chat.postMessage returns HTTP 200 even on failure; the real result
           # is in the JSON "ok"/"error" fields, so check those explicitly.
           if [[ "$(echo "$RESPONSE" | jq -r '.ok')" != "true" ]]; then
-            echo "Slack notification failed: $(echo "$RESPONSE" | jq -r '.error')"
-            exit 1
+            echo "Slack notification failed (non-blocking): $(echo "$RESPONSE" | jq -r '.error')"
+            exit 0
           fi
